@@ -80,3 +80,6 @@ tests/                          44 tests
 2. Sample 4 (leave, has PII) → READY; show the 🔒 banner and the masked brief; approve with your name.
 3. Sample 6 (address change, no proof) → BLOCKED; show the reply's portal-upload warning.
 4. Open the audit log: masked entries only.
+
+## link of streamlit App
+ link - https://arepallyanvesh-hr-request-brief-builder-app-rk7spt.streamlit.app/ 
