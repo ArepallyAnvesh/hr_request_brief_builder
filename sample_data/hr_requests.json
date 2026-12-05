@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hiring_vague",
+    "label": "1. Vague hiring request",
+    "text": "We need to hire a backend engineer urgently.",
+    "expected_type": "hiring",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["location", "budget", "manager", "target_date", "justification"]
+  },
+  {
+    "id": "hiring_complete",
+    "label": "2. Complete hiring request",
+    "text": "Please open a requisition for 2 data analysts in Pune (hybrid) to backfill Sneha Rao who resigned. Budget is 12-15 LPA. Hiring manager is Rahul Mehta. We need them to join within 6 weeks.",
+    "expected_type": "hiring",
+    "expected_verdict": "READY",
+    "expected_missing": []
+  },
+  {
+    "id": "leave_vague",
+    "label": "3. Vague leave request",
+    "text": "Priya wants extra leave next month.",
+    "expected_type": "leave_exception",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["leave_type", "reason", "basis", "approver"]
+  },
+  {
+    "id": "leave_complete",
+    "label": "4. Complete leave exception (has PII)",
+    "text": "Employee EMP-4821 (Arjun Nair, arjun.nair@acme.com, 9876543210) needs 5 days of unpaid leave from 15 Dec to 19 Dec for his sister's wedding. His casual leave balance is exhausted so this is an exception to policy. His manager Kavita Iyer has approved.",
+    "expected_type": "leave_exception",
+    "expected_verdict": "READY",
+    "expected_missing": []
+  },
+  {
+    "id": "data_change_complete",
+    "label": "5. Complete bank-detail change (has PII)",
+    "text": "Meera Joshi (EMP-2201, PAN ABCDE1234F) has asked to update her bank account details in payroll before the 25 Dec payroll run. She has submitted a cancelled cheque on the HR portal, and her manager has approved the request.",
+    "expected_type": "data_change",
+    "expected_verdict": "READY",
+    "expected_missing": []
+  },
+  {
+    "id": "data_change_risky",
+    "label": "6. Risky: address change, no proof or authorisation",
+    "text": "Please change Vikram Shah's address in the system to the new one he gave us on the call.",
+    "expected_type": "data_change",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["proof", "authorization", "effective"]
+  },
+  {
+    "id": "onboarding_complete",
+    "label": "7. Complete onboarding",
+    "text": "New hire Aisha Khan joins the Finance team on 4 Jan as an Accountant, reporting to Meera Joshi. She will work from the Mumbai office and needs a laptop, email, Slack and Tally access.",
+    "expected_type": "onboarding",
+    "expected_verdict": "READY",
+    "expected_missing": []
+  },
+  {
+    "id": "onboarding_vague",
+    "label": "8. Vague onboarding",
+    "text": "We have a new joiner starting next week. Please set things up.",
+    "expected_type": "onboarding",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["name", "role_dept", "manager", "location", "access"]
+  },
+  {
+    "id": "unclear",
+    "label": "9. Edge: unclear request",
+    "text": "Need help with an HR thing, please advise.",
+    "expected_type": "unclear",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["type"]
+  }
+]

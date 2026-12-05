@@ -1,0 +1,50 @@
+[
+  {
+    "id": "vague_onboarding",
+    "label": "1. Vague: onboarding bot",
+    "text": "Build an onboarding bot for our 5 HR systems by Friday",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["problem", "users", "examples", "access", "tester"],
+    "expected_present": ["deadline"]
+  },
+  {
+    "id": "leave_bot",
+    "label": "2. Vague: leave bot wrong answers",
+    "text": "Leave bot is giving wrong answers, fix ASAP.",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["users", "examples", "access", "tester", "deadline"],
+    "expected_present": ["problem"]
+  },
+  {
+    "id": "ready_leave_slack",
+    "label": "3. Complete: Slack leave-balance bot",
+    "text": "Our HR ops team (about 12 people) spends ~15 hours a week answering leave-balance questions from employees in Slack, because the numbers live in Workday. We want a Slack bot that answers 'How many casual leave days do I have left?' by reading Workday. Example: input 'how many sick days do I have?' -> output 'You have 6 sick days remaining (as of today).' We'll give you a read-only Workday API token for our sandbox tenant. The bot should only read; it must not submit or change leave requests without HR manager approval. Priya Sharma will test it and sign off; we need a demo by 12 Dec.",
+    "expected_verdict": "READY",
+    "expected_missing": [],
+    "expected_present": ["problem", "users", "examples", "access", "writes", "tester", "deadline"]
+  },
+  {
+    "id": "bug_detailed",
+    "label": "4. Complete: IT helpdesk bug",
+    "text": "Our IT helpdesk bot (hosted on Azure, we can share logs and give you read access to the repo) answers \"How do I reset VPN?\" with the Wi-Fi guide instead of the VPN guide. Expected: the VPN reset steps from the Confluence article. Affects ~200 employees. Rahul Mehta will verify the fix. Need by 10 Dec.",
+    "expected_verdict": "READY",
+    "expected_missing": [],
+    "expected_present": ["problem", "users", "examples", "access", "tester", "deadline"]
+  },
+  {
+    "id": "write_no_approval",
+    "label": "5. Edge: write actions, no approver",
+    "text": "We want an agent that creates user accounts in Okta and sends welcome emails to new hires when HR marks them as joined in BambooHR. Example: Aisha Khan joins Monday -> account aisha.khan@acme.com created. API admin tokens will be shared. Our IT team has about 5 people. Meera Joshi will test; target 20 Dec.",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["writes"],
+    "expected_present": ["problem", "users", "examples", "access", "tester", "deadline"]
+  },
+  {
+    "id": "partial_policy_bot",
+    "label": "6. Partial: only access + tester missing",
+    "text": "We need a bot that answers policy questions from our handbook in Teams for all employees by 15 Dec. Systems: SharePoint (handbook). Here's an example: Q 'What is the notice period?' A '60 days per policy 4.2'.",
+    "expected_verdict": "BLOCKED",
+    "expected_missing": ["access", "tester"],
+    "expected_present": ["problem", "users", "examples", "deadline"]
+  }
+]
